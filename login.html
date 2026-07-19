@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buildsy | Premium Home Materials & Vetted Labor</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7', 
+                            900: '#0c4a6e', 
+                        },
+                        accent: '#f59e0b', 
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans antialiased bg-slate-50 text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <div class="w-10 h-10 rounded-lg bg-brand-600 flex items-center justify-center text-white font-display font-bold text-xl">
+                        B
+                    </div>
+                    <span class="font-display font-bold text-2xl text-brand-900">Buildsy<span class="text-accent">.</span>in</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#materials" class="text-slate-600 hover:text-brand-600 transition-colors font-medium">Materials</a>
+                    <a href="#services" class="text-slate-600 hover:text-brand-600 transition-colors font-medium">Labor Services</a>
+                    <a href="#showroom" class="text-slate-600 hover:text-brand-600 transition-colors font-medium">Showroom</a>
+                    
+                    <div class="h-6 w-px bg-slate-200 mx-2"></div> <!-- Divider -->
+                    
+                    <!-- NEW: Login Button triggers modal -->
+                    <button onclick="openModal()" class="text-brand-900 font-bold hover:text-brand-600 transition-colors">
+                        Login
+                    </button>
+                    
+                    <a href="#download" class="bg-brand-900 text-white px-6 py-2.5 rounded-lg font-medium hover:bg-brand-800 transition-colors shadow-md">
+                        Get App
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="#" class="fixed bottom-6 right-6 z-40 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:scale-110 hover:bg-green-600 transition-all duration-300 flex items-center justify-center group">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block py-1.5 px-4 rounded-full bg-brand-50 text-brand-600 font-semibold text-sm mb-6 border border-brand-100 uppercase tracking-wider">
+                        📍 Based in Dehradun, Serving Everywhere
+                    </span>
+                    <h1 class="font-display text-5xl md:text-6xl font-extrabold text-brand-900 mb-6 leading-tight">
+                        Build your dream. <br />
+                        <span class="text-brand-600">We supply the rest.</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-10 leading-relaxed max-w-lg">
+                        Wholesale premium tiles, sanitaryware, and plumbing fittings. Plus, book vetted, on-demand labor instantly through our Android app.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#materials" class="bg-brand-600 text-white text-center px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand-700 hover:shadow-lg transition-all duration-300">
+                            Explore Catalog
+                        </a>
+                        <a href="#services" class="bg-white text-brand-900 border-2 border-slate-200 text-center px-8 py-4 rounded-xl font-bold text-lg hover:border-brand-600 hover:text-brand-600 transition-all duration-300">
+                            Book Labor Services
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative h-[500px] hidden lg:block">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop" alt="Premium Tiles" class="absolute top-0 right-0 w-2/3 h-4/5 object-cover rounded-3xl shadow-2xl z-10 border-4 border-white" />
+                    <img src="https://images.unsplash.com/photo-1581141849291-1125c7b692b5?q=80&w=400&auto=format&fit=crop" alt="Construction Worker" class="absolute bottom-0 left-0 w-1/2 h-2/3 object-cover rounded-3xl shadow-2xl z-20 border-4 border-white" />
+                    
+                    <div class="absolute top-20 left-10 z-30 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-2xl">👷</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">Verified Labor</p>
+                            <p class="text-xs text-slate-500">Available on App</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section id="materials" class="py-24 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-900 mb-4">Premium Materials at Wholesale Rates</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Direct from manufacturers to your site. High-quality materials for homes, offices, and commercial projects.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Cards code remains same as before -->
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=600&auto=format&fit=crop" alt="Tiles" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <h3 class="absolute bottom-6 left-6 text-2xl font-display font-bold text-white">Designer Tiles</h3>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-slate-600 mb-6 line-clamp-2">Vitrified, ceramic, and porcelain tiles for floors, walls, and exteriors in stunning patterns.</p>
+                        <button class="w-full bg-slate-100 text-brand-900 font-semibold py-3 rounded-xl hover:bg-brand-600 hover:text-white transition-colors">View Catalog & Quote</button>
+                    </div>
+                </div>
+                <!-- Sanitaryware -->
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=600&auto=format&fit=crop" alt="Sanitaryware" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <h3 class="absolute bottom-6 left-6 text-2xl font-display font-bold text-white">Sanitaryware</h3>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-slate-600 mb-6 line-clamp-2">Modern washbasins, commodes, and bathroom accessories that combine durability with luxury.</p>
+                        <button class="w-full bg-slate-100 text-brand-900 font-semibold py-3 rounded-xl hover:bg-brand-600 hover:text-white transition-colors">View Catalog & Quote</button>
+                    </div>
+                </div>
+                <!-- Plumbing -->
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?q=80&w=600&auto=format&fit=crop" alt="Plumbing" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <h3 class="absolute bottom-6 left-6 text-2xl font-display font-bold text-white">Plumbing Fittings</h3>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-slate-600 mb-6 line-clamp-2">Heavy-duty pipes, faucets, showers, and internal plumbing components for a leak-free home.</p>
+                        <button class="w-full bg-slate-100 text-brand-900 font-semibold py-3 rounded-xl hover:bg-brand-600 hover:text-white transition-colors">View Catalog & Quote</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / App Section -->
+    <section id="services" class="py-24 bg-brand-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-600/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Need expert hands? <br/><span class="text-accent">Book on the app.</span></h2>
+                    <p class="text-brand-100 text-lg mb-8 leading-relaxed">
+                        Materials alone don't build homes; skilled hands do. Download the Buildsy Android App to book vetted, verified plumbers, tile layers, and civil workers instantly.
+                    </p>
+                    <button class="bg-black hover:bg-slate-900 border border-slate-700 text-white px-6 py-3 rounded-xl flex items-center gap-3 transition-colors shadow-xl">
+                        <svg class="w-8 h-8" viewBox="0 0 512 512" fill="currentColor"><path d="M99.617 8.057a50.191 50.191 0 00-38.815-1.66h-.002c-14.004 5.948-21.755 18.238-21.755 35.53v428.146c0 17.292 7.751 29.582 21.755 35.53 14.28 6.065 31.066 3.013 42.883-7.591L343.344 280.93a31.396 31.396 0 000-49.86L99.617 8.057z" fill="#00f076"/><path d="M343.344 280.93L99.617 503.012c-11.817 10.604-28.603 13.656-42.883 7.591-.702-.298-1.385-.623-2.046-.975l321.748-181.56 16.634-14.782-49.726-32.356z" fill="#ffba00"/><path d="M343.344 231.07l49.726-32.356L71.33 13.313a50.211 50.211 0 00-32.274-12.28 47.785 47.785 0 00-6.93 1.053l311.218 228.984z" fill="#ff3333"/><path d="M472.17 151.052l-79.098 47.662-49.728 32.356 49.726 32.356 79.1 47.662c19.347 11.66 31.545 1.542 31.545-20.94V171.993c0-22.483-12.198-32.6-31.545-20.941z" fill="#4285f4"/></svg>
+                        <div class="text-left">
+                            <div class="text-xs text-slate-300">GET IT ON</div>
+                            <div class="text-lg font-semibold">Google Play</div>
+                        </div>
+                    </button>
+                </div>
+                <div class="relative flex justify-center">
+                    <!-- Phone mockup -->
+                    <div class="w-64 h-[500px] bg-white rounded-[2.5rem] border-[8px] border-slate-800 shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-6 bg-slate-800 rounded-b-xl w-32 mx-auto z-10"></div>
+                        <div class="bg-slate-50 w-full h-full pt-10 px-4">
+                            <div class="flex justify-between items-center mb-6">
+                                <h4 class="font-bold text-slate-800">Book Labor</h4>
+                                <div class="w-8 h-8 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center font-bold">M</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-4">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg mb-2"></div>
+                                <div class="h-3 bg-slate-200 rounded w-3/4 mb-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-900 text-slate-300 py-12 border-t border-brand-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <p>&copy; 2026 Buildsy Retail Technologies. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- ========================================== -->
+    <!-- NEW: LOGIN MODAL COMPONENT                 -->
+    <!-- ========================================== -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Background backdrop, close on click -->
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                <!-- Modal Panel -->
+                <div class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg p-8">
+                    
+                    <!-- Close Button (X) -->
+                    <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 transition-colors">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+
+                    <!-- Modal Content -->
+                    <div class="text-center sm:text-left">
+                        <h3 class="text-3xl font-display font-bold text-brand-900 mb-2" id="modal-title">Welcome Back</h3>
+                        <p class="text-slate-500 mb-8">Login to your Buildsy account to manage your wholesale orders and labor bookings.</p>
+                        
+                        <form action="#" method="POST">
+                            <div class="mb-5">
+                                <label for="email" class="block text-sm font-medium text-slate-700 mb-2">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all shadow-sm" placeholder="Enter your email" required>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <div class="flex justify-between mb-2">
+                                    <label for="password" class="block text-sm font-medium text-slate-700">Password</label>
+                                    <a href="#" class="text-sm text-brand-600 font-medium hover:underline">Forgot password?</a>
+                                </div>
+                                <input type="password" id="password" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all shadow-sm" placeholder="Enter your password" required>
+                            </div>
+                            
+                            <button type="button" class="w-full bg-brand-600 text-white font-bold py-3.5 rounded-xl hover:bg-brand-700 transition-all shadow-lg shadow-brand-500/30 hover:shadow-brand-500/50 hover:-translate-y-0.5">
+                                Login to Account
+                            </button>
+                        </form>
+                        
+                        <div class="mt-8 pt-6 border-t border-slate-100 text-center text-slate-600">
+                            Don't have an account yet? 
+                            <a href="#" class="text-brand-600 font-bold hover:underline ml-1">Create an account</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script to Handle Modal Open/Close -->
+    <script>
+        const modal = document.getElementById('loginModal');
+        
+        function openModal() {
+            modal.classList.remove('hidden');
+        }
+        
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        // Close modal when pressing Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Tools & Inspiration | Buildsy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'], },
+                    colors: { brand: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 900: '#0c4a6e' }, accent: '#f59e0b' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans antialiased bg-slate-50 text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-display font-bold">B</div>
+                <span class="font-display font-bold text-xl text-brand-900">Buildsy</span>
+            </a>
+            <div class="flex gap-6 items-center">
+                <a href="index.html" class="text-slate-600 hover:text-brand-600 font-medium text-sm hidden sm:block">Home</a>
+                <a href="catalog.html" class="text-slate-600 hover:text-brand-600 font-medium text-sm">Materials</a>
+                <a href="#calculator" class="bg-brand-100 text-brand-700 px-4 py-2 rounded-lg text-sm font-bold hover:bg-brand-200 transition-colors">
+                    Tile Calculator
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="bg-slate-900 text-white py-16 relative overflow-hidden">
+        <!-- Decorative blobs -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="text-brand-400 font-bold tracking-wider uppercase text-sm mb-4 block">Plan & Visualize</span>
+            <h1 class="text-4xl md:text-5xl font-display font-bold mb-4">Inspiration & Smart Tools</h1>
+            <p class="text-slate-300 max-w-2xl mx-auto text-lg">Explore curated designs for your next project, shop the exact looks, and calculate your material requirements accurately.</p>
+        </div>
+    </div>
+
+    <!-- 1. Project Inspiration Gallery (Shop The Look) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex justify-between items-end mb-10">
+            <div>
+                <h2 class="text-3xl font-display font-bold text-brand-900 mb-2">Project Inspiration</h2>
+                <p class="text-slate-600">Hover over the designs to see which Buildsy materials were used.</p>
+            </div>
+            <div class="hidden sm:flex gap-2">
+                <button class="px-4 py-2 bg-brand-900 text-white rounded-lg text-sm font-medium">Bathrooms</button>
+                <button class="px-4 py-2 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-lg text-sm font-medium">Living Rooms</button>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Inspiration Card 1 -->
+            <div class="group relative rounded-3xl overflow-hidden bg-slate-200 h-[500px] shadow-sm hover:shadow-xl transition-all">
+                <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300"></div>
+                
+                <!-- Tag 1: Basin -->
+                <div class="absolute top-[40%] left-[50%] -translate-x-1/2 -translate-y-1/2">
+                    <div class="relative">
+                        <!-- Pulsing Dot -->
+                        <div class="w-4 h-4 bg-white rounded-full shadow-lg cursor-pointer">
+                            <div class="absolute inset-0 bg-white rounded-full animate-ping opacity-75"></div>
+                        </div>
+                        <!-- Tooltip Card (Appears on hover of the general area) -->
+                        <div class="absolute top-6 left-1/2 -translate-x-1/2 w-48 bg-white p-3 rounded-xl shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0 pointer-events-none">
+                            <p class="text-xs text-brand-600 font-bold mb-1">Jaquar</p>
+                            <p class="text-sm font-bold text-slate-800 leading-tight mb-2">Table Top Ceramic Basin</p>
+                            <a href="product.html" class="block text-center text-xs bg-slate-900 text-white py-1.5 rounded-lg pointer-events-auto hover:bg-brand-600 transition-colors">Shop Item</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white">
+                    <h3 class="text-2xl font-display font-bold">Modern Minimalist Bath</h3>
+                    <p class="text-sm text-slate-200">Featuring matte black fixtures & ceramic basins.</p>
+                </div>
+            </div>
+
+            <!-- Inspiration Card 2 -->
+            <div class="group relative rounded-3xl overflow-hidden bg-slate-200 h-[500px] shadow-sm hover:shadow-xl transition-all">
+                <img src="https://images.unsplash.com/photo-1600566753086-00f18efc2297?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300"></div>
+                
+                <!-- Tag: Floor Tiles -->
+                <div class="absolute bottom-[30%] left-[30%] -translate-x-1/2 -translate-y-1/2">
+                    <div class="relative">
+                        <div class="w-4 h-4 bg-white rounded-full shadow-lg cursor-pointer">
+                            <div class="absolute inset-0 bg-white rounded-full animate-ping opacity-75"></div>
+                        </div>
+                        <div class="absolute top-6 left-1/2 -translate-x-1/2 w-48 bg-white p-3 rounded-xl shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0 pointer-events-none">
+                            <p class="text-xs text-brand-600 font-bold mb-1">Kajaria</p>
+                            <p class="text-sm font-bold text-slate-800 leading-tight mb-2">Premium Onyx Tile 600x600</p>
+                            <a href="product.html" class="block text-center text-xs bg-slate-900 text-white py-1.5 rounded-lg pointer-events-auto hover:bg-brand-600 transition-colors">Shop Item</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white">
+                    <h3 class="text-2xl font-display font-bold">Luxury Onyx Living</h3>
+                    <p class="text-sm text-slate-200">High-gloss vitrified tiles for seamless elegance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Smart Material Calculator -->
+    <section id="calculator" class="bg-white border-y border-slate-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Left: Calculator UI -->
+                <div class="bg-slate-50 border border-slate-200 p-8 rounded-3xl shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
+                    
+                    <h3 class="text-2xl font-display font-bold text-brand-900 mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                        Tile Requirement Calculator
+                    </h3>
+                    
+                    <form id="tileCalculator" onsubmit="event.preventDefault(); calculateTiles();" class="space-y-5 relative z-10">
+                        <!-- Room Dimensions -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Room Dimensions (in Feet)</label>
+                            <div class="flex gap-4">
+                                <div class="flex-1">
+                                    <input type="number" id="roomLength" placeholder="Length (ft)" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all">
+                                </div>
+                                <div class="flex-1">
+                                    <input type="number" id="roomWidth" placeholder="Width (ft)" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tile Size Selection -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Select Tile Size</label>
+                            <select id="tileSize" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-white">
+                                <option value="2.77">600x600 mm (Approx 2' x 2')</option>
+                                <option value="5.5">600x1200 mm (Approx 2' x 4')</option>
+                                <option value="1.0">300x300 mm (Approx 1' x 1')</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Wastage Buffer -->
+                        <div>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="addWastage" checked class="rounded text-brand-600 focus:ring-brand-500 w-4 h-4">
+                                <span class="text-sm font-medium text-slate-700">Add 10% buffer for wastage and cutting (Recommended)</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-600 text-white font-bold py-3.5 rounded-xl hover:bg-brand-700 transition-all shadow-lg hover:-translate-y-0.5">
+                            Calculate Required Tiles
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Results Display -->
+                <div id="resultContainer" class="opacity-30 transition-opacity duration-500">
+                    <h2 class="text-3xl font-display font-bold text-brand-900 mb-6">Your Calculation Results</h2>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm">
+                            <p class="text-sm text-slate-500 font-medium mb-1">Total Room Area</p>
+                            <p class="text-3xl font-display font-bold text-slate-800"><span id="resArea">0</span> <span class="text-base font-normal text-slate-500">Sq. Ft.</span></p>
+                        </div>
+                        <div class="bg-brand-50 border border-brand-100 p-6 rounded-2xl shadow-sm">
+                            <p class="text-sm text-brand-700 font-medium mb-1">Total Tiles Needed</p>
+                            <p class="text-3xl font-display font-bold text-brand-900"><span id="resTiles">0</span> <span class="text-base font-normal text-brand-600">Pieces</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-xl flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-slate-400 mb-1">Estimated Boxes (4 pcs/box)</p>
+                            <p class="text-2xl font-bold"><span id="resBoxes">0</span> Boxes</p>
+                        </div>
+                        <a href="catalog.html" class="bg-white text-slate-900 px-6 py-2.5 rounded-lg font-bold text-sm hover:bg-brand-50 transition-colors">
+                            Browse Tiles
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-900 text-slate-300 py-8 border-t border-brand-800 text-center text-sm">
+        <p>&copy; 2026 Buildsy Retail Technologies. Internal Audit Submission.</p>
+    </footer>
+
+    <!-- Calculator Logic Script -->
+    <script>
+        function calculateTiles() {
+            // Get inputs
+            const length = parseFloat(document.getElementById('roomLength').value);
+            const width = parseFloat(document.getElementById('roomWidth').value);
+            const tileSizeSqFt = parseFloat(document.getElementById('tileSize').value);
+            const includeWastage = document.getElementById('addWastage').checked;
+
+            // Validate inputs
+            if (isNaN(length) || isNaN(width) || length <= 0 || width <= 0) {
+                alert("Please enter valid room dimensions.");
+                return;
+            }
+
+            // Calculations
+            let totalArea = length * width;
+            let tileCount = totalArea / tileSizeSqFt;
+
+            // Add 10% wastage if checked
+            if (includeWastage) {
+                tileCount = tileCount * 1.10;
+            }
+
+            // Calculate boxes (Assuming standard 4 pieces per box for 600x600)
+            // Note: In a real app, pieces per box varies by tile size, we use 4 for demo
+            let piecesPerBox = tileSizeSqFt === 2.77 ? 4 : (tileSizeSqFt === 5.5 ? 2 : 10);
+            let boxesNeeded = Math.ceil(tileCount / piecesPerBox);
+
+            // Update UI
+            document.getElementById('resArea').innerText = totalArea.toFixed(2);
+            document.getElementById('resTiles').innerText = Math.ceil(tileCount);
+            document.getElementById('resBoxes').innerText = boxesNeeded;
+
+            // Highlight results area
+            const resultContainer = document.getElementById('resultContainer');
+            resultContainer.classList.remove('opacity-30');
+            resultContainer.classList.add('opacity-100', 'scale-[1.02]');
+            
+            setTimeout(() => {
+                resultContainer.classList.remove('scale-[1.02]');
+            }, 300);
+        }
+    </script>
+</body>
+</html>

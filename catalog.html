@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working Catalog | Buildsy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'], },
+                    colors: { brand: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 900: '#0c4a6e' }, accent: '#f59e0b' }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Toast Animation */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(20px) translateX(-50%); }
+            to { opacity: 1; transform: translateY(0) translateX(-50%); }
+        }
+        .toast-animate {
+            animation: slideUpFade 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-slate-50 text-slate-800 relative">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-display font-bold">B</div>
+                    <span class="font-display font-bold text-xl text-brand-900">Buildsy<span class="text-accent">.</span>in</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <div class="relative hidden sm:block">
+                        <input type="text" placeholder="Search materials..." class="w-64 pl-10 pr-4 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:outline-none text-sm">
+                        <svg class="w-4 h-4 absolute left-3 top-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <button class="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        Quote Request <span id="quote-counter" class="bg-brand-500 text-white text-xs px-2 py-0.5 rounded-full ml-1 transition-all duration-300">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="bg-brand-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl font-display font-bold mb-2">Wholesale Materials</h1>
+            <p class="text-brand-100">Browse our premium collection. Showing real-time inventory.</p>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- Filters Sidebar -->
+            <aside class="w-full lg:w-64 flex-shrink-0">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 sticky top-24 shadow-sm">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center justify-between">
+                        Filters
+                        <button class="text-xs text-brand-600 font-medium hover:underline">Clear All</button>
+                    </h3>
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-sm text-slate-700 mb-3 uppercase tracking-wider">Categories</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded text-brand-600 focus:ring-brand-500" checked><span class="text-sm text-slate-600">All Products</span></label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded text-brand-600 focus:ring-brand-500"><span class="text-sm text-slate-600">Floor Tiles</span></label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded text-brand-600 focus:ring-brand-500"><span class="text-sm text-slate-600">Sanitaryware</span></label>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product View Area -->
+            <div class="flex-1">
+                <!-- Sorting Bar -->
+                <div class="flex justify-between items-center mb-6">
+                    <p class="text-sm text-slate-500" id="showing-text">Loading...</p>
+                    <select class="border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white">
+                        <option>Sort by: Popularity</option>
+                        <option>Sort by: Price (Low to High)</option>
+                    </select>
+                </div>
+
+                <!-- Dynamic Grid Container -->
+                <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 min-h-[600px] content-start">
+                    <!-- JS will inject product cards here -->
+                </div>
+
+                <!-- Dynamic Pagination Container -->
+                <div class="flex justify-center mt-12 border-t border-slate-200 pt-8">
+                    <nav id="pagination" class="flex items-center gap-2">
+                        <!-- JS will inject pagination buttons here -->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Hidden by default) -->
+    <div id="toast" class="fixed bottom-10 left-1/2 hidden z-50 bg-slate-900 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3">
+        <div class="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center text-white text-sm">✓</div>
+        <span class="font-medium text-sm">Added to your Quote List</span>
+    </div>
+
+    <!-- The Javascript Engine -->
+    <script>
+        // 1. Data Source: 15 Products to demonstrate 3 pages (6 items per page)
+        const products = [
+            { id: 1, brand: 'Kajaria', title: 'Premium Onyx Vitrified Tile', price: '850', specs: '600x600mm', img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=400&auto=format&fit=crop', badge: 'In Stock', badgeColor: 'bg-green-500' },
+            { id: 2, brand: 'Jaquar', title: 'Ceramic Table Top Basin', price: '2,400', specs: 'White • Oval', img: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=400&auto=format&fit=crop', badge: 'Bestseller', badgeColor: 'bg-accent' },
+            { id: 3, brand: 'Hindware', title: 'Chrome Finish Sink Mixer', price: '1,850', specs: 'Brass • Wall Mount', img: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?q=80&w=400&auto=format&fit=crop', badge: '', badgeColor: '' },
+            { id: 4, brand: 'Somany', title: 'Rustic Floor Tiles', price: '650', specs: '300x300mm • Matte', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=400&auto=format&fit=crop', badge: 'New', badgeColor: 'bg-brand-500' },
+            { id: 5, brand: 'Astral', title: 'CPVC Pipes (Pack of 10)', price: '3,200', specs: '1 inch • 3m Length', img: 'https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?q=80&w=400&auto=format&fit=crop', badge: '', badgeColor: '' },
+            { id: 6, brand: 'Cera', title: 'One Piece Wall Hung Commode', price: '8,500', specs: 'Soft Close Seat', img: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=400&auto=format&fit=crop', badge: 'Limited Stock', badgeColor: 'bg-red-500' },
+            
+            // Page 2
+            { id: 7, brand: 'Kajaria', title: 'Moroccan Wall Tiles', price: '920', specs: '300x600mm', img: 'https://images.unsplash.com/photo-1523413363574-c30aa1c2a516?q=80&w=400&auto=format&fit=crop', badge: 'Trending', badgeColor: 'bg-purple-500' },
+            { id: 8, brand: 'Ashirvad', title: 'SWR Drainage Pipes', price: '1,450', specs: '110mm • PVC', img: 'https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=400&auto=format&fit=crop', badge: '', badgeColor: '' },
+            { id: 9, brand: 'Jaquar', title: 'Overhead Rain Shower', price: '3,100', specs: '8x8 inch • Chrome', img: 'https://images.unsplash.com/photo-1550503099-0e89547d2165?q=80&w=400&auto=format&fit=crop', badge: '', badgeColor: '' },
+            { id: 10, brand: 'Hindware', title: 'Corner Wash Basin', price: '1,200', specs: 'Ceramic • White', img: 'https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?q=80&w=400&auto=format&fit=crop', badge: '', badgeColor: '' },
+            { id: 11, brand: 'Somany', title: 'Wood Plank Tiles', price: '1,100', specs: '200x1200mm', img: 'https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?q=80&w=400&auto=format&fit=crop', badge: 'Bestseller', badgeColor: 'bg-accent' },
+            { id: 12, brand: 'Kohler', title: 'Single Lever Basin Mixer', price: '4,500', specs: 'Tall Body', img: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?q=80&w=400&auto=format&fit=crop', badge: '', badgeColor: '' },
+            
+            // Page 3
+            { id: 13, brand: 'Nitco', title: 'Marble Finish Glazed Tile', price: '1,350', specs: '800x800mm', img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=400&auto=format&fit=crop', badge: 'Premium', badgeColor: 'bg-slate-800' },
+            { id: 14, brand: 'Cera', title: 'Health Faucet Gun', price: '450', specs: 'ABS • 1m Tube', img: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=400&auto=format&fit=crop', badge: '', badgeColor: '' },
+            { id: 15, brand: 'Astral', title: 'Water Tank (3 Layer)', price: '6,000', specs: '1000 Liters', img: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=400&auto=format&fit=crop', badge: 'Heavy', badgeColor: 'bg-brand-600' }
+        ];
+
+        // 2. Pagination State
+        let currentPage = 1;
+        const itemsPerPage = 6;
+        let quoteCount = 0;
+
+        // 3. Render Grid Function
+        function renderGrid(page) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = ''; // Clear current grid
+
+            const start = (page - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const currentItems = products.slice(start, end);
+
+            // Update "Showing X-Y of Z" text
+            document.getElementById('showing-text').innerHTML = `Showing <span class="font-bold text-slate-800">${start + 1}-${Math.min(end, products.length)}</span> of ${products.length} products`;
+
+            currentItems.forEach(product => {
+                // Generate Badge HTML if it exists
+                const badgeHtml = product.badge ? `<span class="absolute top-3 left-3 ${product.badgeColor} text-white text-xs font-bold px-2 py-1 rounded z-10 shadow-sm">${product.badge}</span>` : '';
+
+                // Build Card HTML
+                const card = `
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl transition-all duration-300 group opacity-0 animate-[slideUpFade_0.5s_ease-out_forwards]">
+                        <div class="relative h-48 overflow-hidden bg-slate-100">
+                            ${badgeHtml}
+                            <img src="${product.img}" alt="${product.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="p-5">
+                            <p class="text-xs text-slate-400 mb-1 uppercase tracking-wide font-medium">${product.brand} • ${product.specs}</p>
+                            <h3 class="font-bold text-slate-800 mb-2 truncate" title="${product.title}">${product.title}</h3>
+                            <div class="flex justify-between items-end mt-4">
+                                <div>
+                                    <p class="text-xs text-slate-500 mb-0.5">Wholesale from</p>
+                                    <p class="font-display font-bold text-xl text-brand-900">₹${product.price}</p>
+                                </div>
+                                <button onclick="addToQuote()" class="w-10 h-10 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center hover:bg-brand-600 hover:text-white hover:scale-110 transition-all duration-300 shadow-sm">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        // 4. Render Pagination Controls
+        function renderPagination() {
+            const totalPages = Math.ceil(products.length / itemsPerPage);
+            const paginationContainer = document.getElementById('pagination');
+            paginationContainer.innerHTML = '';
+
+            // Previous Button
+            const prevDisabled = currentPage === 1 ? 'disabled class="w-10 h-10 rounded-lg border border-slate-200 flex items-center justify-center text-slate-300 bg-slate-50 cursor-not-allowed"' : `class="w-10 h-10 rounded-lg border border-slate-200 flex items-center justify-center hover:bg-brand-50 hover:text-brand-600 hover:border-brand-200 transition-colors cursor-pointer text-slate-600" onclick="changePage(${currentPage - 1})"`;
+            
+            paginationContainer.innerHTML += `
+                <button ${prevDisabled}>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+            `;
+
+            // Numbered Buttons
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === currentPage) {
+                    // Active State
+                    paginationContainer.innerHTML += `<button class="w-10 h-10 rounded-lg bg-brand-600 text-white font-medium flex items-center justify-center shadow-md">${i}</button>`;
+                } else {
+                    // Inactive State
+                    paginationContainer.innerHTML += `<button onclick="changePage(${i})" class="w-10 h-10 rounded-lg border border-slate-200 text-slate-600 font-medium flex items-center justify-center hover:bg-brand-50 hover:text-brand-600 hover:border-brand-200 transition-colors">${i}</button>`;
+                }
+            }
+
+            // Next Button
+            const nextDisabled = currentPage === totalPages ? 'disabled class="w-10 h-10 rounded-lg border border-slate-200 flex items-center justify-center text-slate-300 bg-slate-50 cursor-not-allowed"' : `class="w-10 h-10 rounded-lg border border-slate-200 flex items-center justify-center hover:bg-brand-50 hover:text-brand-600 hover:border-brand-200 transition-colors cursor-pointer text-slate-600" onclick="changePage(${currentPage + 1})"`;
+            
+            paginationContainer.innerHTML += `
+                <button ${nextDisabled}>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+            `;
+        }
+
+        // 5. Change Page Handler
+        function changePage(page) {
+            currentPage = page;
+            renderGrid(currentPage);
+            renderPagination();
+            // Smooth scroll to top of the grid
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+
+        // 6. Interactive "Add to Quote" feature
+        function addToQuote() {
+            quoteCount++;
+            
+            // Update counter in Navbar
+            const counter = document.getElementById('quote-counter');
+            counter.innerText = quoteCount;
+            
+            // Add a little pop animation to the counter
+            counter.classList.add('scale-150', 'bg-accent');
+            setTimeout(() => {
+                counter.classList.remove('scale-150', 'bg-accent');
+            }, 300);
+
+            // Show Toast Notification
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            toast.classList.add('toast-animate');
+            
+            // Hide toast after 2.5 seconds
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-animate');
+            }, 2500);
+        }
+
+        // Initialize Page
+        window.onload = () => {
+            renderGrid(currentPage);
+            renderPagination();
+        };
+    </script>
+</body>
+</html>
